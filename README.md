@@ -17,24 +17,28 @@
 
 ## 运行与渲染
 
+代码在 `remotion/` 子目录，命令都在那里跑：
+
 ```bash
+cd remotion
 npm install          # 安装依赖
 npm run dev          # 打开 Remotion Studio 预览
 npm run still        # 出单帧（第 270 帧 = 9s 高潮）
-npm run render       # 渲染全片到 out/replica.mp4（--concurrency=1）
+npm run render       # 渲染全片到 remotion/out/replica.mp4（--concurrency=1）
 npm run typecheck    # 类型检查
 ```
 
 渲染命令等价于：
 ```bash
+cd remotion
 npx remotion render Replica --concurrency=1 out/replica.mp4
 npx remotion still Replica out/frame.png --frame=270
 ```
 
 ## 组件结构
 
-- `src/Replica.tsx` — 主组件，按叙事阶段拆成子组件：`BrowserBar`（顶部窗口栏+时间码）、`LeftPanel`（素材/转场/文字三标签）、`PhonePreview`（手机预览四场景）、`RightPanel`（调整滑块）、`Timeline`（时间轴+BGM波形+播放头）、`Monster`（红怪物+高潮手臂）、`StickyNote`（结尾便签）。
-- `src/Root.tsx` — Composition 注册（900 帧 / 30fps / 1280×720）。
+- `remotion/src/Replica.tsx` — 主组件，按叙事阶段拆成子组件：`BrowserBar`（顶部窗口栏+时间码）、`LeftPanel`（素材/转场/文字三标签）、`PhonePreview`（手机预览四场景）、`RightPanel`（调整滑块）、`Timeline`（时间轴+BGM波形+播放头）、`Monster`（红怪物+高潮手臂）、`StickyNote`（结尾便签）。
+- `remotion/src/Root.tsx` — Composition 注册（900 帧 / 30fps / 1280×720）。
 
 ## 动效豁免说明
 
